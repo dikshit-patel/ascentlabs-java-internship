@@ -6,7 +6,7 @@ Solutions, code walkthroughs, and task reflections for the **Ascent Labs Java Pr
 
 | Task | Topic | Folder | Status |
 | :--- | :--- | :--- | :--- |
-| Task 1 | Number Guessing Game (*First Lines of Code*) | [src/task1](src/task1) | Pending |
+| Task 1 | Number Guessing Game (*First Lines of Code*) | [src/task1](src/task1) | Completed |
 | Task 2 | Text Toolkit | [src/task2](src/task2) | Pending |
 | Task 3 | Campus Club Manager (OOP) | [src/task3](src/task3) | Pending |
 | Task 4 | Mess Bill Splitter (Collections) | [src/task4](src/task4) | Pending |
@@ -20,5 +20,5 @@ Solutions, code walkthroughs, and task reflections for the **Ascent Labs Java Pr
 * **Command Line (JDK 22):**
   ```powershell
   javac -d out src/task1/*.java
-  java -cp out task1.Main
+  java -cp out task1.NumberGuessingGame
   ```
