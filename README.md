@@ -12,7 +12,7 @@ Solutions, code walkthroughs, and task reflections for the **Ascent Labs Java Pr
 | Task 4 | Mess Bill Splitter (Collections) | [src/task4](src/task4) | Completed |
 | Task 5 | Report Card Generator (File I/O & Exceptions) | [src/task5](src/task5) | Completed |
 | Task 6 | Core Task 6 | [src/task6](src/task6) | Pending |
-| Bonus | Campus Event API (Spring Boot) | [bonus](bonus) | Optional |
+| Bonus | Campus Event API (Spring Boot) | [bonus](bonus) | Completed |
 
 ## How to Run
 
