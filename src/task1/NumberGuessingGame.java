@@ -3,11 +3,7 @@ package task1;
 import java.util.Random;
 import java.util.Scanner;
 
-/**
- * Task 1: Number Guessing Game.
- * Picks a random number between 1 and 100 and guides the player with
- * "too high" or "too low" hints until they guess it correctly.
- */
+
 public class NumberGuessingGame {
 
     private static final int MIN_NUMBER = 1;
@@ -44,10 +40,7 @@ public class NumberGuessingGame {
         }
     }
 
-    /**
-     * Prompts the user until a valid integer within [MIN_NUMBER, MAX_NUMBER] is entered.
-     * Non-numeric or out-of-range entries are rejected without counting as an attempt.
-     */
+
     private static int readValidGuess(Scanner scanner) {
         while (true) {
             System.out.print("Enter your guess: ");

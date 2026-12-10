@@ -33,6 +33,6 @@ Correct! You guessed 63 in 3 attempts.
 ```
 
 ## Reflection
-* **What I built:** A console-based Number Guessing Game in Java (`task1.NumberGuessingGame`) using `Random`, `Scanner`, loops, conditionals, and an input-validation helper method.
-* **What broke:** _Add any issue you noticed while testing/reviewing (e.g., `Scanner.nextInt()` throwing `InputMismatchException` on text input before adding `hasNextInt()` validation)._
-* **What I'd do differently:** _Add what you'd improve next (e.g., adding difficulty levels or a play-again loop)._
+* **What I built:** A console-based Number Guessing Game (`task1.NumberGuessingGame`) that picks a random number from 1 to 100, gives too-high/too-low hints, validates input, and displays total attempts on completion.
+* **What broke:** Entering non-numeric text (like letters) originally caused `Scanner.nextInt()` to throw an `InputMismatchException`, and out-of-range guesses like `0` or `150` were still counted as attempts. Adding `hasNextInt()` and range checks inside `readValidGuess` resolved both issues.
+* **What I'd do differently:** Add a play-again prompt with selectable difficulty ranges and track the fewest attempts across rounds.

@@ -34,6 +34,6 @@ Longest Word  : Was (3 characters)
 ```
 
 ## Reflection
-* **What I built:** A console-based text-analysis tool (`task2.TextToolkit`) that reverses text, checks palindromes, counts vowels, and finds the longest word.
-* **What broke:** _Add any issue you noticed while testing/reviewing._
-* **What I'd do differently:** _Add what you'd improve next._
+* **What I built:** A console-based text-analysis tool (`task2.TextToolkit`) that reverses a sentence, checks for palindromes, counts vowels, and finds the longest word.
+* **What broke:** Spaces, uppercase letters, and punctuation initially broke both palindrome detection and longest-word matching (for instance, `?` at the end of a sentence made a valid palindrome fail and inflated word lengths when splitting only on spaces). Filtering to lowercase alphanumeric characters for palindromes and splitting words on `[^\p{L}\p{Nd}]+` fixed both.
+* **What I'd do differently:** Handle ties when multiple words share the maximum length and add extra metrics like total word count and consonant count.
