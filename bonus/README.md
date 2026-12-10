@@ -13,6 +13,162 @@ Build a Spring Boot REST API for campus events with endpoints to create an event
   * [`CreateEventRequest.java`](src/main/java/in/ascentlabs/campusevent/dto/CreateEventRequest.java), [`RegisterRequest.java`](src/main/java/in/ascentlabs/campusevent/dto/RegisterRequest.java), [`EventResponse.java`](src/main/java/in/ascentlabs/campusevent/dto/EventResponse.java) — Validated request/response DTOs.
   * [`ApiExceptionHandler.java`](src/main/java/in/ascentlabs/campusevent/exception/ApiExceptionHandler.java) — Global JSON error responses (`400`, `404`, `409`).
 
+## UML Diagrams
+
+### Class Diagram
+
+```mermaid
+classDiagram
+    class CampusEventApiApplication {
+        +main(String[] args) void
+    }
+
+    class EventController {
+        -EventService eventService
+        +EventController(EventService eventService)
+        +createEvent(CreateEventRequest request) ResponseEntity~EventResponse~
+        +listEvents() List~EventResponse~
+        +getEvent(long id) EventResponse
+        +registerForEvent(long id, RegisterRequest request) EventResponse
+    }
+
+    class EventService {
+        -Map~Long, CampusEvent~ events
+        -AtomicLong idGenerator
+        ~seedSampleEvents() void
+        +createEvent(CreateEventRequest request) EventResponse
+        +listEvents() List~EventResponse~
+        +getEventById(long eventId) EventResponse
+        +registerForEvent(long eventId, RegisterRequest request) EventResponse
+        -findEvent(long eventId) CampusEvent
+    }
+
+    class CampusEvent {
+        -long id
+        -String title
+        -String venue
+        -LocalDate eventDate
+        -int capacity
+        -List~Registration~ registrations
+        +getId() long
+        +getTitle() String
+        +getVenue() String
+        +getEventDate() LocalDate
+        +getCapacity() int
+        +getRegistrations() List~Registration~
+        +getRegisteredCount() int
+        +isFull() boolean
+        +hasRegistration(String email) boolean
+        +addRegistration(Registration registration) void
+    }
+
+    class Registration {
+        <<record>>
+        +String studentName
+        +String studentEmail
+        +Instant registeredAt
+    }
+
+    class CreateEventRequest {
+        <<record>>
+        +String title
+        +String venue
+        +LocalDate eventDate
+        +Integer capacity
+    }
+
+    class RegisterRequest {
+        <<record>>
+        +String studentName
+        +String studentEmail
+    }
+
+    class EventResponse {
+        <<record>>
+        +long id
+        +String title
+        +String venue
+        +LocalDate eventDate
+        +int capacity
+        +int registeredCount
+        +int availableSeats
+        +List~Registration~ registrations
+        +from(CampusEvent event)$ EventResponse
+    }
+
+    class ApiExceptionHandler {
+        +handleNotFound(EventNotFoundException ex) ResponseEntity~Map~
+        +handleConflict(EventRegistrationException ex) ResponseEntity~Map~
+        +handleValidation(MethodArgumentNotValidException ex) ResponseEntity~Map~
+        +handleUnreadable(HttpMessageNotReadableException ex) ResponseEntity~Map~
+    }
+
+    class EventNotFoundException
+    class EventRegistrationException
+
+    CampusEventApiApplication ..> EventController : boots
+    EventController --> EventService : delegates to
+    EventController ..> CreateEventRequest : receives
+    EventController ..> RegisterRequest : receives
+    EventController ..> EventResponse : returns
+    EventService "1" o-- "*" CampusEvent : manages
+    EventService ..> EventResponse : maps via from()
+    EventService ..> EventNotFoundException : throws
+    EventService ..> EventRegistrationException : throws
+    CampusEvent "1" *-- "*" Registration : contains
+    EventResponse ..> Registration : includes
+    ApiExceptionHandler ..> EventNotFoundException : handles (404)
+    ApiExceptionHandler ..> EventRegistrationException : handles (409)
+```
+
+### Sequence Diagram
+
+```mermaid
+sequenceDiagram
+    actor Client as Client (Browser / Postman)
+    participant Controller as EventController
+    participant Service as EventService
+    participant Event as CampusEvent
+    participant Handler as ApiExceptionHandler
+
+    Note over Client,Handler: 1. Create Campus Event
+    Client->>Controller: POST /api/events (CreateEventRequest)
+    alt Validation fails
+        Controller-->>Handler: MethodArgumentNotValidException
+        Handler-->>Client: 400 Bad Request (JSON error)
+    else Valid payload
+        Controller->>Service: createEvent(request)
+        Service->>Event: new CampusEvent(id, title, venue, date, capacity)
+        Service-->>Controller: EventResponse.from(event)
+        Controller-->>Client: 201 Created (EventResponse JSON)
+    end
+
+    Note over Client,Handler: 2. List All Events
+    Client->>Controller: GET /api/events
+    Controller->>Service: listEvents()
+    Service-->>Controller: List of EventResponse (sorted by id)
+    Controller-->>Client: 200 OK (JSON array)
+
+    Note over Client,Handler: 3. Register for an Event
+    Client->>Controller: POST /api/events/{id}/register (RegisterRequest)
+    Controller->>Service: registerForEvent(id, request)
+    Service->>Service: findEvent(id)
+    alt Event not found
+        Service-->>Handler: EventNotFoundException
+        Handler-->>Client: 404 Not Found (JSON error)
+    else Event exists
+        Service->>Event: hasRegistration(email) & isFull()
+        alt Duplicate email or capacity full
+            Service-->>Handler: EventRegistrationException
+            Handler-->>Client: 409 Conflict (JSON error)
+        else Seat available
+            Service->>Event: addRegistration(Registration)
+            Service-->>Controller: EventResponse.from(event)
+            Controller-->>Client: 200 OK (updated EventResponse JSON)
+        end
+    end
+```
+
 ## API Endpoints
 
 | Method | Endpoint | Description |
