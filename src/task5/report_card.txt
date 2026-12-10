@@ -1,0 +1,20 @@
+=======================================================================
+                         STUDENT REPORT CARD                           
+=======================================================================
+Source File : src\task5\students.txt
+
+Student Name         Subjects   Total Marks      Percentage   Grade 
+-----------------------------------------------------------------------
+Aarav Sharma         4          366.0 / 400      91.50%       A+    
+Priya Nair           4          324.0 / 400      81.00%       A     
+Sneha Patel          4          263.0 / 400      65.75%       C     
+Vikram Joshi         4          174.0 / 400      43.50%       F     
+-----------------------------------------------------------------------
+Valid Students : 4
+Class Average  : 70.44%
+Top Performer  : Aarav Sharma (91.50%, Grade A+)
+
+Skipped / Invalid Entries (3):
+ - Line 4 skipped (Rohan Verma, abc, 70, 65): Invalid number 'abc'
+ - Line 7 skipped (Ananya Gupta, 85, 105, 90): Mark '105' must be between 0 and 100
+ - Line 8 skipped (MalformedLineWithoutMarks): Expected 'Name, mark1, mark2, ...'
